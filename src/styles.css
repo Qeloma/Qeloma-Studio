@@ -1,0 +1,230 @@
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+@import "tailwindcss";
+@import "./theme/tokens.css";
+
+@layer base {
+  body {
+    background-color: var(--qs-bg);
+    color: var(--qs-ink);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--qs-focus);
+    outline-offset: 2px;
+  }
+}
+
+.font-serif {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Custom UI utilities reading semantic CSS variables */
+.bg-qs-bg { background-color: var(--qs-bg); }
+.bg-qs-surround { background-color: var(--qs-surround); }
+.bg-qs-panel { background-color: var(--qs-panel); }
+.bg-qs-panel-2 { background-color: var(--qs-panel-2); }
+.bg-qs-accent { background-color: var(--qs-accent); }
+.bg-qs-accent-weak { background-color: var(--qs-accent-weak); }
+
+.border-qs-line { border-color: var(--qs-line); }
+
+.text-qs-ink { color: var(--qs-ink); }
+.text-qs-muted { color: var(--qs-muted); }
+.text-qs-faint { color: var(--qs-faint); }
+.text-qs-accent { color: var(--qs-accent); }
+
+/* Qeloma Dark Mesh Background Canvas (Matching Image Reference Grid) */
+.qs-grid-mesh {
+  background-color: #0b1320;
+  background-image: 
+    radial-gradient(circle at 50% 30%, rgba(24, 38, 59, 0.8) 0%, rgba(11, 19, 32, 0.98) 75%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 36px 36px, 36px 36px;
+}
+
+/* Light Mode Grid Variant */
+[data-theme="light"] .qs-grid-mesh {
+  background-color: #f0f4f8;
+  background-image: 
+    radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.9) 0%, rgba(240, 244, 248, 0.98) 75%),
+    linear-gradient(to right, rgba(15, 23, 42, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 36px 36px, 36px 36px;
+}
+
+/* Glowing Accent Effects */
+.qs-glow-orange {
+  box-shadow: 0 0 45px -5px rgba(249, 115, 22, 0.35);
+}
+
+.qs-glow-teal {
+  box-shadow: 0 0 45px -5px rgba(20, 184, 166, 0.35);
+}
+
+.qs-glow-coral {
+  box-shadow: 0 0 45px -5px rgba(244, 63, 94, 0.35);
+}
+
+.qs-card-glass {
+  background: rgba(18, 26, 40, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="light"] .qs-card-glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* Subtle Shimmer Animation */
+@keyframes qs-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0) 100%);
+  background-size: 200% 100%;
+  animation: qs-shimmer 2.5s infinite;
+}
+
+/* Transparent Checkerboard Pattern */
+.qs-checkerboard {
+  background-color: #1e242b;
+  background-image: 
+    linear-gradient(45deg, #28313d 25%, transparent 25%),
+    linear-gradient(-45deg, #28313d 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #28313d 75%),
+    linear-gradient(-45deg, transparent 75%, #28313d 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+}
+
+[data-theme="light"] .qs-checkerboard {
+  background-color: #e5e5e5;
+  background-image: 
+    linear-gradient(45deg, #d0d0d0 25%, transparent 25%),
+    linear-gradient(-45deg, #d0d0d0 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #d0d0d0 75%),
+    linear-gradient(-45deg, transparent 75%, #d0d0d0 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--qs-line);
+  border-radius: var(--qs-radius-sm);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--qs-muted);
+}
+
+/* ==========================================================================
+   PREMIUM SMOOTH TRANSITIONS & ANIMATION KEYFRAMES (QELOMA MOTION ENGINE)
+   ========================================================================== */
+
+/* Easing curves */
+:root {
+  --qs-ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --qs-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --qs-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 1. Modal & Dialog Backdrop Pop-Fade */
+@keyframes qsModalFadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes qsModalPopScale {
+  0% { opacity: 0; transform: scale(0.94) translateY(12px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.animate-qs-modal-backdrop {
+  animation: qsModalFadeIn 200ms var(--qs-ease-out-expo) forwards;
+}
+
+.animate-qs-modal-card {
+  animation: qsModalPopScale 240ms var(--qs-ease-out-expo) forwards;
+}
+
+/* 2. Panel & Drawer Slide In/Out */
+@keyframes qsSlideInRight {
+  0% { opacity: 0; transform: translateX(100%); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes qsSlideInUp {
+  0% { opacity: 0; transform: translateY(16px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes qsSlideInDown {
+  0% { opacity: 0; transform: translateY(-12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.animate-qs-drawer-right {
+  animation: qsSlideInRight 260ms var(--qs-ease-out-expo) forwards;
+}
+
+.animate-qs-slide-up {
+  animation: qsSlideInUp 220ms var(--qs-ease-out-expo) forwards;
+}
+
+.animate-qs-slide-down {
+  animation: qsSlideInDown 200ms var(--qs-ease-out-expo) forwards;
+}
+
+/* 3. View Switcher & Page Transitions */
+@keyframes qsViewCrossFade {
+  0% { opacity: 0; transform: scale(0.995); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.animate-qs-view-switch {
+  animation: qsViewCrossFade 250ms var(--qs-ease-out-expo) forwards;
+}
+
+/* 4. Interactive Elements & Button Hover Motion */
+.qs-btn-spring {
+  transition: transform 180ms var(--qs-ease-out-expo), background-color 150ms ease, border-color 150ms ease, box-shadow 180ms ease;
+}
+
+.qs-btn-spring:hover {
+  transform: translateY(-1px);
+}
+
+.qs-btn-spring:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* 5. Smooth Collapsible Panel Transition */
+.qs-panel-transition {
+  transition: all 260ms var(--qs-ease-out-expo);
+}
+

@@ -1,0 +1,6 @@
+{
+  "name": "Universal Cover Studio Banner & Graphic Generator",
+  "description": "Multi-Platform Canvas Presets for Twitter/X Headers, LinkedIn Banners, YouTube Banners, OpenGraph Cards, and GitHub Repository Covers with rich customization and real-time canvas export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

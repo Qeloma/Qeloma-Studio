@@ -1,0 +1,109 @@
+<div class="flex flex-col h-screen w-screen overflow-hidden bg-qs-bg text-qs-ink antialiased relative">
+  <!-- Region A: Top Bar -->
+  <app-top-bar />
+
+  <!-- Main View Switcher -->
+  @switch (uiStore.activeView()) {
+    @case ('cover-studio') {
+      <div class="flex flex-1 min-h-0 w-full relative animate-qs-view-switch">
+        <app-cover-studio />
+      </div>
+    }
+    @case ('suite-hub') {
+      <div class="flex flex-1 min-h-0 w-full relative animate-qs-view-switch">
+        <app-suite-branding />
+      </div>
+    }
+    @case ('admin') {
+      <div class="flex flex-1 min-h-0 w-full relative animate-qs-view-switch">
+        <app-admin-dashboard />
+      </div>
+    }
+    @default {
+      <!-- Main Body Shell (Workspace Editor) -->
+      <div class="flex flex-1 min-h-0 w-full relative animate-qs-view-switch">
+        <!-- Region B: Tool Rail (Left 56px) -->
+        <app-tool-rail />
+
+        <!-- Center Canvas Region or Empty State -->
+        <main class="flex-1 flex flex-col relative min-w-0 h-full overflow-hidden">
+          @if (docStore.hasProject()) {
+            <!-- Region C: Canvas Viewport -->
+            <app-canvas-viewport />
+          } @else {
+            <!-- Empty Load Media State -->
+            <app-empty-state />
+          }
+
+          <!-- Region E: Video Timeline Surface (Bottom) -->
+          <app-timeline />
+        </main>
+
+        <!-- Region D: Inspector Drawer (Right 300px) -->
+        <app-inspector />
+      </div>
+    }
+  }
+
+  <!-- Streamlined SSO Auth Modal -->
+  @if (uiStore.showAuthModal()) {
+    <app-auth-modal />
+  }
+
+  <!-- Global Workspace Drag and Drop Import Overlay -->
+  @if (isDraggingFile()) {
+    <div
+      class="absolute inset-0 z-50 bg-qs-bg/85 backdrop-blur-md flex flex-col items-center justify-center p-8 pointer-events-none transition-all duration-200"
+    >
+      <div class="w-full max-w-lg p-10 rounded-3xl border-2 border-dashed border-qs-accent bg-qs-accent-weak/40 flex flex-col items-center text-center shadow-2xl scale-102 transition-transform">
+        <div class="w-20 h-20 rounded-2xl bg-qs-accent/10 border border-qs-accent/30 text-qs-accent flex items-center justify-center mb-5 shadow-inner">
+          <mat-icon class="text-4xl animate-bounce">file_download</mat-icon>
+        </div>
+        <h2 class="text-xl font-bold text-qs-ink mb-2">Drop Media to Import</h2>
+        <p class="text-xs text-qs-muted max-w-sm leading-relaxed mb-6">
+          Release your photo or video anywhere in the workspace to load and process it instantly.
+        </p>
+
+        <div class="flex items-center gap-3 text-[11px] font-mono text-qs-faint">
+          <span class="px-2.5 py-1 rounded bg-qs-panel border border-qs-line text-qs-ink font-semibold">PNG / JPG / WebP</span>
+          <span>•</span>
+          <span class="px-2.5 py-1 rounded bg-qs-panel border border-qs-line text-qs-ink font-semibold">MP4 / WebM / MOV</span>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Bottom Status Footer -->
+  <footer class="h-6 flex items-center justify-between px-4 text-[10px] font-mono border-t border-qs-line bg-qs-panel text-qs-faint shrink-0 z-30 select-none">
+    <div class="flex items-center gap-3">
+      <span>WASM/GPU ENGINE: <span class="text-qs-ok font-semibold">ACTIVE</span></span>
+      <span class="opacity-40">•</span>
+      <span>BACKEND: {{ uiStore.activeBackend().toUpperCase() }}</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <span>PERSISTENCE: INDEXEDDB</span>
+      <span class="text-qs-ok flex items-center gap-1 font-semibold">
+        <span class="w-1.5 h-1.5 rounded-full bg-qs-ok animate-pulse"></span>
+        SAVED
+      </span>
+    </div>
+  </footer>
+
+  <!-- Global Toast Notifications -->
+  <app-toast-container />
+
+  <!-- Video Export Modal -->
+  @if (docStore.showVideoExportModal()) {
+    <app-video-export-modal (closeModal)="docStore.showVideoExportModal.set(false)" />
+  }
+
+  <!-- Templates Gallery Modal -->
+  @if (uiStore.showTemplatesModal()) {
+    <app-templates-gallery (closeModal)="uiStore.closeTemplatesModal()" />
+  }
+
+  <!-- Batch Processor Queue Modal -->
+  @if (uiStore.showBatchModal()) {
+    <app-batch-processor-modal (closeModal)="uiStore.closeBatchModal()" />
+  }
+</div>
